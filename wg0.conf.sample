@@ -1,0 +1,30 @@
+# WireGuard Configuration Sample
+# Copy this file to wg0.conf and replace all placeholder values
+
+[Interface]
+# Generate with: wg genkey
+PrivateKey = REPLACE_WITH_YOUR_PRIVATE_KEY_HERE
+# Your VPN IP address
+Address = 10.0.0.2/24
+# DNS servers (optional)
+DNS = 1.1.1.1, 8.8.8.8
+# MTU setting (optional, default: 1420)
+MTU = 1420 
+
+[Peer]
+# Server's public key (get from your VPN provider or server admin)
+PublicKey = REPLACE_WITH_SERVER_PUBLIC_KEY_HERE
+# Preshared key for additional security (generate with: wg genpsk)
+PresharedKey = REPLACE_WITH_PRESHARED_KEY_HERE
+# This will be automatically overwritten to 127.0.0.1:51820 by the script
+Endpoint = 127.0.0.1:51820
+# Route all traffic through VPN
+AllowedIPs = 0.0.0.0/0, ::/0
+# Keep connection alive
+PersistentKeepalive = 20
+
+# Additional peers (optional)
+# [Peer]
+# PublicKey = ANOTHER_PEER_PUBLIC_KEY
+# PresharedKey = ANOTHER_PRESHARED_KEY
+# AllowedIPs = 10.0.0.3/32

@@ -1,0 +1,22 @@
+tasksync.md
+
+# Sensitive configuration files
+config.yml
+*.conf
+dns.json
+
+# Private keys and credentials
+*.key
+*.psk
+
+# Generated/temporary files
+wg-wst-*.conf
+*.log
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+build/
+dist/
+*.egg-info/
